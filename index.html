@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập & Trắc Nghiệm Tư Tưởng Hồ Chí Minh (6 Chương)</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #b91c1c;
+      --primary-hover: #991b1b;
+      --primary-soft: #fef2f2;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
+      --err-border: #fca5a5;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #263248;
+      --primary: #ef4444;
+      --primary-hover: #dc2626;
+      --primary-soft: rgba(239, 68, 68, 0.14);
+      --ok: #4ade80;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --ok-border: #166534;
+      --err: #f87171;
+      --err-bg: rgba(239, 68, 68, 0.14);
+      --err-border: #991b1b;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: #92400e;
+      --warn-text: #fde68a;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #b91c1c, #ea580c);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 18px; font-weight: 800; line-height: 1.25; }
+    .brand p { font-size: 12.5px; color: var(--muted); }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+    .hidden { display: none !important; }
+
+    /* ===== THEORY VIEW ===== */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .pill:hover { border-color: var(--primary); }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .search-box {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      min-width: 240px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .chapter-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+    }
+    .chapter-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .chapter-head h2 { font-size: 18px; font-weight: 800; }
+    .chapter-body { padding: 20px 22px; }
+    .sec-block { margin-bottom: 18px; }
+    .sec-block:last-child { margin-bottom: 0; }
+    .sec-block h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .sec-block ul { padding-left: 20px; }
+    .sec-block li { margin-bottom: 8px; font-size: 14.5px; }
+
+    .quote-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 0 10px 10px 0;
+      font-size: 14px;
+    }
+    .quote-box strong { display: block; margin-bottom: 6px; color: var(--primary); }
+    .quote-box p { margin-bottom: 6px; font-style: italic; }
+    .quote-box p:last-child { margin-bottom: 0; }
+
+    .tip-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .tip-box strong.tip-title { display: block; margin-bottom: 6px; }
+    .tip-box ul { padding-left: 18px; }
+    .tip-box li { margin-bottom: 4px; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* ===== QUIZ VIEW ===== */
+    .quiz-controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-left, .control-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-card .num { font-size: 22px; font-weight: 800; }
+    .stat-card .lbl { font-size: 12.5px; color: var(--muted); }
+    .stat-ok .num { color: var(--ok); }
+    .stat-err .num { color: var(--err); }
+    .stat-score .num { color: var(--primary); }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .q-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    .q-text {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.14s ease;
+      line-height: 1.5;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13.5px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--ok);
+      color: #fff;
+    }
+    .opt-btn.wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--err);
+      color: #fff;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      animation: fadeIn 0.2s ease;
+    }
+    .feedback-box.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+    .feedback-box.err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+    }
+    .fb-title {
+      font-weight: 800;
+      font-size: 15.5px;
+      margin-bottom: 6px;
+    }
+    .feedback-box.ok .fb-title { color: var(--ok); }
+    .feedback-box.err .fb-title { color: var(--err); }
+    .fb-exp { font-size: 14.5px; color: var(--text); }
+
+    .q-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .kbd-hint { font-size: 12px; color: var(--muted); }
+
+    .nav-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 84px;
+    }
+    .nav-panel h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #b91c1c, #ea580c);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .q-dot {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .q-dot.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .q-dot.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .q-dot.err { background: var(--err); color: #fff; border-color: var(--err); }
+
+    .legend {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot-swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">HCM</div>
+        <div>
+          <h1>Ôn Tập Tư Tưởng Hồ Chí Minh</h1>
+          <p>Giáo án điện tử chính thức (6 chương) &amp; 72 câu trắc nghiệm A–B–C–D có giải thích</p>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="tab-btn active" id="tabTheory" onclick="switchTab('theory')">📖 Tóm tắt Lý thuyết</button>
+        <button class="tab-btn" id="tabQuiz" onclick="switchTab('quiz')">📝 Làm Trắc nghiệm</button>
+        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Đổi giao diện sáng/tối">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== TAB 1: THEORY ===== -->
+    <section id="viewTheory">
+      <div class="toolbar">
+        <div class="pills" id="theoryPills"></div>
+        <input class="search-box" id="theorySearch" type="search" placeholder="🔍 Tìm nhanh từ khóa (VD: UNESCO, tập trung dân chủ...)" oninput="renderTheory()" />
+      </div>
+      <div id="theoryContainer"></div>
+    </section>
+
+    <!-- ===== TAB 2: QUIZ ===== -->
+    <section id="viewQuiz" class="hidden">
+      <div class="quiz-controls">
+        <div class="control-left">
+          <select id="chapterSelect" onchange="startQuiz()">
+            <option value="all">Tất cả 6 chương (72 câu)</option>
+            <option value="mock30">Đề thi thử ngẫu nhiên (30 câu)</option>
+            <option value="1">Chương 1: Khái niệm, đối tượng, PP (12 câu)</option>
+            <option value="2">Chương 2: Cơ sở &amp; quá trình hình thành (12 câu)</option>
+            <option value="3">Chương 3: Độc lập dân tộc &amp; CNXH (12 câu)</option>
+            <option value="4">Chương 4: Đảng CSVN &amp; Nhà nước (12 câu)</option>
+            <option value="5">Chương 5: Đại đoàn kết DT &amp; quốc tế (12 câu)</option>
+            <option value="6">Chương 6: Văn hóa, đạo đức, con người (12 câu)</option>
+          </select>
+          <label class="check-label">
+            <input type="checkbox" id="shuffleQ" onchange="startQuiz()" /> Đảo câu hỏi
+          </label>
+          <label class="check-label">
+            <input type="checkbox" id="shuffleOpt" onchange="startQuiz()" /> Đảo đáp án
+          </label>
+        </div>
+        <div class="control-right">
+          <button class="btn btn-outline" id="btnReviewWrong" onclick="reviewWrongOnly()" disabled>Ôn câu sai (0)</button>
+          <button class="btn btn-primary" onclick="startQuiz()">↻ Làm mới đề</button>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-card">
+          <div class="num" id="statDone">0 / 0</div>
+          <div class="lbl">Đã hoàn thành</div>
+        </div>
+        <div class="stat-card stat-ok">
+          <div class="num" id="statRight">0</div>
+          <div class="lbl">Trả lời đúng</div>
+        </div>
+        <div class="stat-card stat-err">
+          <div class="num" id="statWrong">0</div>
+          <div class="lbl">Trả lời sai</div>
+        </div>
+        <div class="stat-card stat-score">
+          <div class="num" id="statScore">0.0</div>
+          <div class="lbl">Điểm (thang 10)</div>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="question-card" id="questionCard"></div>
+        <aside class="nav-panel">
+          <h3>Danh sách câu hỏi</h3>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="q-grid" id="qGrid"></div>
+          <div class="legend">
+            <span><i class="dot-swatch" style="background:var(--ok)"></i> Đúng</span>
+            <span><i class="dot-swatch" style="background:var(--err)"></i> Sai</span>
+            <span><i class="dot-swatch" style="background:var(--surface-2);border:1px solid var(--border)"></i> Chưa làm</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+    const DATA = window.TTHCM_DATA;
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let activeTheoryChapter = "all";
+    let quizList = [];
+    let currentIdx = 0;
+    let userAnswers = {}; // key: quizItem.uid -> chosenIndex
+
+    // ===== THEME =====
+    function initTheme() {
+      const saved = localStorage.getItem("tthcm_theme");
+      if (saved === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.getElementById("themeBtn").textContent = "☀️";
+      }
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+      localStorage.setItem("tthcm_theme", isDark ? "light" : "dark");
+      document.getElementById("themeBtn").textContent = isDark ? "🌙" : "☀️";
+    }
+
+    // ===== TABS =====
+    function switchTab(tab) {
+      document.getElementById("viewTheory").classList.toggle("hidden", tab !== "theory");
+      document.getElementById("viewQuiz").classList.toggle("hidden", tab !== "quiz");
+      document.getElementById("tabTheory").classList.toggle("active", tab === "theory");
+      document.getElementById("tabQuiz").classList.toggle("active", tab === "quiz");
+      if (tab === "quiz" && quizList.length === 0) startQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function jumpToChapterQuiz(chId) {
+      document.getElementById("chapterSelect").value = String(chId);
+      switchTab("quiz");
+      startQuiz();
+    }
+
+    // ===== THEORY RENDER =====
+    function initTheoryPills() {
+      const box = document.getElementById("theoryPills");
+      let html = `<button class="pill active" onclick="setTheoryChapter('all', this)">Tất cả 6 chương</button>`;
+      DATA.chapters.forEach(ch => {
+        html += `<button class="pill" onclick="setTheoryChapter(${ch.id}, this)">${ch.shortTitle}</button>`;
+      });
+      box.innerHTML = html;
+    }
+
+    function setTheoryChapter(chId, el) {
+      activeTheoryChapter = chId;
+      document.querySelectorAll("#theoryPills .pill").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+      renderTheory();
+    }
+
+    function renderTheory() {
+      const q = document.getElementById("theorySearch").value.trim().toLowerCase();
+      const container = document.getElementById("theoryContainer");
+      const chapters = DATA.chapters.filter(ch => {
+        if (activeTheoryChapter !== "all" && ch.id !== activeTheoryChapter) return false;
+        if (!q) return true;
+        const blob = (
+          ch.shortTitle + " " + ch.title + " " +
+          ch.sections.map(s => s.heading + " " + s.points.join(" ")).join(" ") + " " +
+          (ch.quotes || []).join(" ") + " " +
+          (ch.examTips || []).join(" ")
+        ).toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (!chapters.length) {
+        container.innerHTML = `<div class="chapter-card"><div class="chapter-body">Không tìm thấy nội dung khớp từ khóa "<strong>${q}</strong>".</div></div>`;
+        return;
+      }
+
+      container.innerHTML = chapters.map(ch => `
+        <article class="chapter-card">
+          <div class="chapter-head">
+            <div>
+              <span class="chapter-tag" style="background:${ch.color}">${ch.shortTitle} · ${ch.slideCount} slides</span>
+              <h2>${ch.title}</h2>
+            </div>
+            <button class="btn btn-primary" onclick="jumpToChapterQuiz(${ch.id})">Làm trắc nghiệm ${ch.shortTitle} →</button>
+          </div>
+          <div class="chapter-body">
+            ${ch.sections.map(sec => `
+              <div class="sec-block">
+                <h3>${sec.heading}</h3>
+                <ul>${sec.points.map(pt => `<li>${pt}</li>`).join("")}</ul>
+              </div>
+            `).join("")}
+            ${ch.quotes && ch.quotes.length ? `
+              <div class="quote-box">
+                <strong>💬 Trích dẫn kinh điển hay gặp trong đề thi</strong>
+                ${ch.quotes.map(qt => `<p>${qt}</p>`).join("")}
+              </div>
+            ` : ""}
+            ${ch.examTips && ch.examTips.length ? `
+              <div class="tip-box">
+                <strong class="tip-title">⚡ Mẹo tránh bẫy trắc nghiệm</strong>
+                <ul>${ch.examTips.map(t => `<li>${t}</li>`).join("")}</ul>
+              </div>
+            ` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // ===== QUIZ ENGINE =====
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function prepareQuizItems(rawQuestions, doShuffleQ, doShuffleOpt) {
+      let list = rawQuestions.map(q => ({ ...q, options: q.options.slice() }));
+      if (doShuffleQ) list = shuffleArray(list);
+      return list.map((q, idx) => {
+        if (doShuffleOpt) {
+          const indexed = q.options.map((text, i) => ({ text, isAns: i === q.answer }));
+          const mixed = shuffleArray(indexed);
+          q.options = mixed.map(x => x.text);
+          q.answer = mixed.findIndex(x => x.isAns);
+        }
+        q.uid = `${q.id}_${idx}`;
+        return q;
+      });
+    }
+
+    function startQuiz() {
+      const sel = document.getElementById("chapterSelect").value;
+      const doShuffleQ = document.getElementById("shuffleQ").checked || sel === "mock30";
+      const doShuffleOpt = document.getElementById("shuffleOpt").checked;
+
+      let pool = DATA.questions;
+      if (sel !== "all" && sel !== "mock30") {
+        const chNum = Number(sel);
+        pool = DATA.questions.filter(q => q.chapter === chNum);
+      }
+
+      quizList = prepareQuizItems(pool, doShuffleQ, doShuffleOpt);
+      if (sel === "mock30") {
+        quizList = quizList.slice(0, 30);
+      }
+      userAnswers = {};
+      currentIdx = 0;
+      renderQuizAll();
+    }
+
+    function reviewWrongOnly() {
+      const wrongItems = quizList.filter(q => userAnswers[q.uid] !== undefined && userAnswers[q.uid] !== q.answer);
+      if (!wrongItems.length) return;
+      quizList = prepareQuizItems(wrongItems, false, false);
+      userAnswers = {};
+      currentIdx = 0;
+      renderQuizAll();
+    }
+
+    function selectOption(optIndex) {
+      const item = quizList[currentIdx];
+      if (!item || userAnswers[item.uid] !== undefined) return;
+      userAnswers[item.uid] = optIndex;
+      renderQuizAll();
+    }
+
+    function goQuestion(idx) {
+      if (idx < 0 || idx >= quizList.length) return;
+      currentIdx = idx;
+      renderQuestionCard();
+      renderNavGrid();
+    }
+
+    function renderStats() {
+      const total = quizList.length;
+      let done = 0, right = 0, wrong = 0;
+      quizList.forEach(q => {
+        if (userAnswers[q.uid] !== undefined) {
+          done++;
+          if (userAnswers[q.uid] === q.answer) right++;
+          else wrong++;
+        }
+      });
+      const score = total > 0 ? ((right / total) * 10).toFixed(1) : "0.0";
+      document.getElementById("statDone").textContent = `${done} / ${total}`;
+      document.getElementById("statRight").textContent = right;
+      document.getElementById("statWrong").textContent = wrong;
+      document.getElementById("statScore").textContent = score;
+      document.getElementById("progressFill").style.width = total ? `${(done / total) * 100}%` : "0%";
+
+      const btnWrong = document.getElementById("btnReviewWrong");
+      btnWrong.textContent = `Ôn câu sai (${wrong})`;
+      btnWrong.disabled = wrong === 0;
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("qGrid");
+      grid.innerHTML = quizList.map((q, i) => {
+        const ans = userAnswers[q.uid];
+        let cls = "q-dot";
+        if (i === currentIdx) cls += " current";
+        if (ans !== undefined) cls += ans === q.answer ? " ok" : " err";
+        return `<button class="${cls}" onclick="goQuestion(${i})">${i + 1}</button>`;
+      }).join("");
+    }
+
+    function renderQuestionCard() {
+      const card = document.getElementById("questionCard");
+      const item = quizList[currentIdx];
+      if (!item) {
+        card.innerHTML = "<p>Chưa có câu hỏi nào.</p>";
+        return;
+      }
+      const chosen = userAnswers[item.uid];
+      const answered = chosen !== undefined;
+      const isCorrect = answered && chosen === item.answer;
+
+      card.innerHTML = `
+        <div class="q-meta">
+          <span class="q-badge">Chương ${item.chapter} · Câu ${currentIdx + 1}/${quizList.length}</span>
+          <span>Mã câu #${item.id}</span>
+        </div>
+        <div class="q-text">${item.question}</div>
+        <div class="options-list">
+          ${item.options.map((opt, idx) => {
+            let cls = "opt-btn";
+            if (answered) {
+              if (idx === item.answer) cls += " correct";
+              else if (idx === chosen && idx !== item.answer) cls += " wrong";
+            }
+            return `
+              <button class="${cls}" ${answered ? "disabled" : ""} onclick="selectOption(${idx})">
+                <span class="opt-letter">${LETTERS[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        ${answered ? `
+          <div class="feedback-box ${isCorrect ? "ok" : "err"}">
+            <div class="fb-title">
+              ${isCorrect
+                ? `✓ Chính xác! Đáp án đúng là ${LETTERS[item.answer]}.`
+                : `✗ Chưa đúng! Bạn chọn ${LETTERS[chosen]} — Đáp án đúng là ${LETTERS[item.answer]}.`
+              }
+            </div>
+            <div class="fb-exp"><strong>Giải thích:</strong> ${item.explanation}</div>
+          </div>
+        ` : ""}
+        <div class="q-footer">
+          <button class="btn btn-outline" onclick="goQuestion(${currentIdx - 1})" ${currentIdx === 0 ? "disabled" : ""}>← Câu trước</button>
+          <span class="kbd-hint">Phím tắt: A/B/C/D chọn · ←/→ chuyển câu</span>
+          <button class="btn btn-primary" onclick="goQuestion(${currentIdx + 1})" ${currentIdx === quizList.length - 1 ? "disabled" : ""}>Câu tiếp →</button>
+        </div>
+      `;
+    }
+
+    function renderQuizAll() {
+      renderStats();
+      renderQuestionCard();
+      renderNavGrid();
+    }
+
+    // Keyboard shortcuts in Quiz tab
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("viewQuiz").classList.contains("hidden")) return;
+      if (document.activeElement && ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (k === "a" || k === "1") selectOption(0);
+      else if (k === "b" || k === "2") selectOption(1);
+      else if (k === "c" || k === "3") selectOption(2);
+      else if (k === "d" || k === "4") selectOption(3);
+      else if (e.key === "ArrowRight") goQuestion(currentIdx + 1);
+      else if (e.key === "ArrowLeft") goQuestion(currentIdx - 1);
+    });
+
+    // Boot
+    initTheme();
+    initTheoryPills();
+    renderTheory();
+  </script>
+</body>
+</html>
