@@ -530,7 +530,7 @@
         <div class="brand-badge">HCM</div>
         <div>
           <h1>Ôn Tập Tư Tưởng Hồ Chí Minh</h1>
-          <p>Giáo án điện tử chính thức (6 chương) &amp; 72 câu trắc nghiệm A–B–C–D có giải thích</p>
+          <p>Giáo án điện tử chính thức (6 chương) &amp; 140 câu trắc nghiệm A–B–C–D (gồm đề thi thật BK HK231 &amp; HK232)</p>
         </div>
       </div>
       <div class="nav-group">
@@ -556,14 +556,16 @@
       <div class="quiz-controls">
         <div class="control-left">
           <select id="chapterSelect" onchange="startQuiz()">
-            <option value="all">Tất cả 6 chương (72 câu)</option>
-            <option value="mock30">Đề thi thử ngẫu nhiên (30 câu)</option>
+            <option value="all">Tất cả 6 chương (140 câu)</option>
+            <option value="exam_HK231">🎯 Đề thi thật BK HK231 – Mã 4858 (40 câu)</option>
+            <option value="exam_HK232">🎯 Đề thi thật BK HK232 – Mã 4858 (39 câu)</option>
+            <option value="mock40">⚡ Đề thi thử ngẫu nhiên chuẩn BK (40 câu)</option>
             <option value="1">Chương 1: Khái niệm, đối tượng, PP (12 câu)</option>
-            <option value="2">Chương 2: Cơ sở &amp; quá trình hình thành (12 câu)</option>
-            <option value="3">Chương 3: Độc lập dân tộc &amp; CNXH (12 câu)</option>
-            <option value="4">Chương 4: Đảng CSVN &amp; Nhà nước (12 câu)</option>
-            <option value="5">Chương 5: Đại đoàn kết DT &amp; quốc tế (12 câu)</option>
-            <option value="6">Chương 6: Văn hóa, đạo đức, con người (12 câu)</option>
+            <option value="2">Chương 2: Cơ sở &amp; quá trình hình thành (28 câu)</option>
+            <option value="3">Chương 3: Độc lập dân tộc &amp; CNXH (41 câu)</option>
+            <option value="4">Chương 4: Đảng CSVN &amp; Nhà nước (22 câu)</option>
+            <option value="5">Chương 5: Đại đoàn kết DT &amp; quốc tế (21 câu)</option>
+            <option value="6">Chương 6: Văn hóa, đạo đức, con người (16 câu)</option>
           </select>
           <label class="check-label">
             <input type="checkbox" id="shuffleQ" onchange="startQuiz()" /> Đảo câu hỏi
@@ -751,18 +753,22 @@
 
     function startQuiz() {
       const sel = document.getElementById("chapterSelect").value;
-      const doShuffleQ = document.getElementById("shuffleQ").checked || sel === "mock30";
+      const doShuffleQ = document.getElementById("shuffleQ").checked || sel === "mock40";
       const doShuffleOpt = document.getElementById("shuffleOpt").checked;
 
       let pool = DATA.questions;
-      if (sel !== "all" && sel !== "mock30") {
+      if (sel === "exam_HK231") {
+        pool = DATA.questions.filter(q => Array.isArray(q.exams) && q.exams.includes("HK231"));
+      } else if (sel === "exam_HK232") {
+        pool = DATA.questions.filter(q => Array.isArray(q.exams) && q.exams.includes("HK232"));
+      } else if (sel !== "all" && sel !== "mock40") {
         const chNum = Number(sel);
         pool = DATA.questions.filter(q => q.chapter === chNum);
       }
 
       quizList = prepareQuizItems(pool, doShuffleQ, doShuffleOpt);
-      if (sel === "mock30") {
-        quizList = quizList.slice(0, 30);
+      if (sel === "mock40") {
+        quizList = quizList.slice(0, 40);
       }
       userAnswers = {};
       currentIdx = 0;
@@ -836,9 +842,13 @@
       const answered = chosen !== undefined;
       const isCorrect = answered && chosen === item.answer;
 
+      const examTag = Array.isArray(item.exams) && item.exams.length
+        ? ` · Đề BK ${item.exams.join(" & ")}`
+        : "";
+
       card.innerHTML = `
         <div class="q-meta">
-          <span class="q-badge">Chương ${item.chapter} · Câu ${currentIdx + 1}/${quizList.length}</span>
+          <span class="q-badge">Chương ${item.chapter} · Câu ${currentIdx + 1}/${quizList.length}${examTag}</span>
           <span>Mã câu #${item.id}</span>
         </div>
         <div class="q-text">${item.question}</div>
